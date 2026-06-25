@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Finverse" />
+  <title>Finverse</title>
+  <style>
+*{box-sizing:border-box}
+:root{--bg:#f6f8fc;--surface:#fff;--surface2:#f9fbff;--line:#d9e2ee;--text:#0f172a;--muted:#5f6b7d;--accent:#1d4ed8;--accent2:#0ea5e9;--success:#16a34a;--warn:#f59e0b;--danger:#dc2626;--shadow:0 14px 36px rgba(15,23,42,.07);--r:22px}
+html,body{height:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:linear-gradient(180deg,#fbfdff 0%,#eef3f9 100%);color:var(--text);padding-bottom:108px;line-height:1.45}
+.app-shell{width:min(1180px,calc(100% - 20px));margin:0 auto;padding:18px 0 40px}
+.app-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:4px 2px 14px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-size:.72rem;margin:0 0 8px;font-weight:700}
+h1,h2,h3,p{margin-top:0}
+.muted{color:var(--muted)}
+.surface,.hero-card,.metric-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.hero-card{padding:22px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.badge{display:inline-flex;padding:8px 12px;border-radius:999px;background:#e7f0ff;border:1px solid #cbdaf5;color:#1846a6;font-weight:700;font-size:.8rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:var(--success);box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+.hero-main{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.small-label{font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:600}
+.hero-money{font-size:clamp(2.3rem,4.8vw,4.1rem);line-height:1.02;font-weight:800;letter-spacing:-.05em;margin-bottom:8px}
+.ring-wrap{position:relative;width:180px;height:180px;display:grid;place-items:center;flex:0 0 180px}
+.ring-svg{width:180px;height:180px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#e7eef7;stroke-width:14}.ring-progress{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:120}
+.ring-text{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px}.ring-text span{font-size:.78rem;color:var(--muted);font-weight:600}.ring-text strong{font-size:1rem}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.metric-card{padding:14px 16px;background:var(--surface2)}.metric-card span{display:block;color:var(--muted);font-size:.78rem;margin-bottom:8px;font-weight:600}.metric-card strong{font-size:1.3rem;letter-spacing:-.03em}
+.chart-surface,.panel{padding:18px;margin-top:14px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.section-sub{margin:6px 0 0;color:var(--muted);font-size:.86rem}
+.segmented{display:flex;gap:4px;background:#eef3f9;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.segmented button,.section-head button,.icon-btn,.tabbar .tab{border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:#fff;color:var(--text);border:1px solid var(--line);cursor:pointer;font-weight:600}
+.segmented button.active{background:linear-gradient(135deg,var(--accent),#2f80ff);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(29,78,216,.15)}
+.icon-btn{width:44px;padding:0;display:grid;place-items:center}.icon-btn.small{width:40px;height:40px;min-height:40px;padding:0}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.list{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{min-height:40px;padding:8px 12px}
+.notice{padding:14px;border-radius:18px;background:#fff6e8;border:1px solid #f3d7a6;margin-bottom:12px}.hidden{display:none}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px;color:var(--muted);font-size:.78rem;font-weight:600}.weekdays span{text-align:center;padding:6px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:96px;padding:10px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}.day.out{opacity:.42}.day.today{outline:2px solid rgba(29,78,216,.18)}.day .n{font-weight:800;margin-bottom:6px}.tag{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:.7rem;background:#e7f0ff;color:#1d4ed8;border:1px solid #cbdaf5;margin:2px 4px 0 0}.tag.holiday{background:#efe7ff;color:#6d28d9;border-color:#dfd0ff}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;min-height:48px;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,14,25,.35);backdrop-filter:blur(4px);z-index:60}
+.sheet-card{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -20px 60px rgba(15,23,42,.24);border:1px solid var(--line);border-bottom:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:61;animation:rise .22s ease-out}
+.sheet-handle{width:42px;height:5px;border-radius:999px;background:#d6deea;margin:2px auto 14px}
+@keyframes rise{from{transform:translateX(-50%) translateY(100%)}to{transform:translateX(-50%) translateY(0)}}
+.modal-grid{display:grid;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.modal-actions button:last-child{background:linear-gradient(135deg,#1d4ed8,#2f80ff);color:#fff;border-color:transparent}
+.row{display:flex;align-items:center;gap:10px}.done{text-decoration:line-through;opacity:.7}.mt{margin-top:14px}
+.tabbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 40px rgba(15,23,42,.12);padding:8px;z-index:40}
+.tabbar .tab{border:0;background:transparent;border-radius:18px;min-height:56px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}.tabbar .tab span{font-size:1.15rem;line-height:1}.tabbar .tab small{font-size:.72rem;font-weight:700}.tabbar .tab.active{background:linear-gradient(180deg,#eff5ff,#e2ecff);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(29,78,216,.08)}
+.appbar{margin:8px 0 14px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#ffffff,#f8fbff);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;letter-spacing:-.02em}.pill{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;font-weight:700;color:var(--muted);cursor:pointer}.pill.active{background:linear-gradient(135deg,#1d4ed8,#2f80ff);color:#fff;border-color:transparent}
+@media (max-width:980px){.hero-main,.quick-grid,.cards-grid{grid-template-columns:1fr}.hero-main{flex-direction:column;align-items:flex-start}.ring-wrap{align-self:center}.calendar,.weekdays{gap:4px}.day{min-height:86px}}
+  canvas{width:100%!important;max-height:300px!important}
+  
+    /* theme variants */
+    body.theme-modern{--bg:#f6f8fc;--surface:#fff;--surface2:#f9fbff;--line:#d9e2ee;--text:#0f172a;--muted:#5f6b7d;--accent:#1d4ed8;--shadow:0 14px 36px rgba(15,23,42,.07)}
+    body.theme-dark{--bg:#0b1220;--surface:#111827;--surface2:#0f1724;--line:#243041;--text:#e5eefb;--muted:#94a3b8;--accent:#60a5fa;--shadow:0 18px 38px rgba(0,0,0,.35);background:linear-gradient(180deg,#0b1220 0%,#111827 100%)}
+    body.theme-soft{--bg:#f8f5ff;--surface:#ffffff;--surface2:#faf7ff;--line:#e5dbff;--text:#20123d;--muted:#6b5b86;--accent:#8b5cf6;--shadow:0 14px 36px rgba(139,92,246,.09);background:linear-gradient(180deg,#fffdfd 0%,#f6f0ff 100%)}
+    body.theme-green{--bg:#f4fbf7;--surface:#fff;--surface2:#f8fdfa;--line:#d7ecdf;--text:#0f2a1b;--muted:#5c7b6c;--accent:#16a34a;--shadow:0 14px 36px rgba(22,163,74,.08);background:linear-gradient(180deg,#fbfffd 0%,#edf8f1 100%)}
+    .design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    .design-card{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;text-align:left}
+    .design-card strong{display:block;font-size:1rem;margin-bottom:6px}
+    .design-card span{color:var(--muted);font-size:.82rem}
+    .design-card.active{outline:2px solid rgba(29,78,216,.2)}
+
+  </style>
+</head>
+<body>
+  <div id="sheetHost"></div><div id="designHost"></div><input id="importFile" type="file" accept="application/json" style="display:none">
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Private Finance</p>
+        <h1>Finverse</h1>
+        <p class="muted">Klar. Schnell. Modern.</p>
+      </div>
+      <button id="resetBtn" class="icon-btn">↺</button>
+    </header>
+    <div class="appbar" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>Übersicht</span><button id="designBtn" class="pill" style="padding:8px 12px">App Design</button><div style="display:flex;gap:8px"><button id="importBtn" class="icon-btn" title="Import">⤓</button><button id="exportBtn" class="icon-btn" title="Export">⤒</button></div></div>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="badge">Lokale Daten</span>
+        <span class="status-dot"></span>
+      </div>
+      <div class="hero-main">
+        <div>
+          <p class="small-label">Verfügbar</p>
+          <div id="available" class="hero-money">0,00 €</div>
+          <p class="muted">Nach deinen Fixkosten.</p>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 160 160" class="ring-svg">
+            <defs>
+              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="54" class="ring-track" />
+            <circle cx="80" cy="80" r="54" class="ring-progress" id="ringProgress" />
+          </svg>
+          <div class="ring-text"><span>Einnahmen</span><strong id="income" style="cursor:pointer" title="Einnahmen bearbeiten" id="incomeBtn">0,00 €</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <article class="metric-card"><span>Monatlich</span><strong id="monthly">0,00 €</strong></article>
+      <article class="metric-card"><span>Jährlich</span><strong id="annual">0,00 €</strong></article>
+      <article class="metric-card"><span>Aufgaben</span><strong id="openTasks">0</strong></article>
+      <article class="metric-card"><span>Shopping</span><strong id="shoppingOpen">0</strong></article>
+    </section>
+
+    <section class="surface panel" id="customCostsSection">
+      <div class="section-head"><h2>💸 Ausgaben abhaken</h2><button data-open="customcost">+ Neu</button></div>
+      <p class="section-sub" style="margin-bottom:14px">Abhaken = Betrag wird sofort abgezogen</p>
+      <div id="customCostList" class="list"></div>
+      <div id="customCostFooter" style="margin-top:14px;padding:14px;border-radius:16px;background:#f0f4ff;border:1px solid #cbdaf5;display:flex;justify-content:space-between;align-items:center">
+        <span style="color:#5f6b7d;font-weight:600">Bereits ausgegeben</span>
+        <strong id="customCostTotal" style="font-size:1.2rem;color:#1d4ed8">0,00 €</strong>
+      </div>
+    </section>
+
+    <section class="surface chart-surface">
+      <div class="section-head">
+        <div><h2>Budget Flow</h2><p class="section-sub">Dein Budget auf einen Blick</p></div>
+        <div class="segmented">
+          <button data-range="month" class="active">Monat</button>
+          <button data-range="year">Jahr</button>
+        </div>
+      </div>
+      <canvas id="chart"></canvas>
+    </section>
+
+    <section class="cards-grid">
+      <section class="surface panel">
+        <div class="section-head"><h2>Monatliche Fixkosten</h2><button data-open="monthly">+ Neu</button></div>
+        <div id="monthlyList" class="list"></div>
+      </section>
+      <section class="surface panel">
+        <div class="section-head"><h2>Jährliche Fixkosten</h2><button data-open="annual">+ Neu</button></div>
+        <div id="annualReminder" class="notice hidden"></div>
+        <div id="annualList" class="list"></div>
+      </section>
+    </section>
+
+    <section class="surface panel">
+      <div class="section-head"><h2>Kalender</h2><button data-open="event">+ Termin</button></div>
+      <div class="month-nav">
+        <button id="prevMonth" class="icon-btn small">◀</button>
+        <strong id="calendarTitle"></strong>
+        <button id="nextMonth" class="icon-btn small">▶</button>
+      </div>
+      <div class="weekdays"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+      <div id="calendarGrid" class="calendar"></div>
+      <div id="eventList" class="list compact"></div>
+    </section>
+
+    <section class="cards-grid">
+      <section class="surface panel">
+        <div class="section-head"><h2>Checklisten</h2><button data-open="checklist">+ Neu</button></div>
+        <div id="checklistList" class="list"></div>
+      </section>
+      <section class="surface panel">
+        <div class="section-head"><h2>Notizen</h2><button data-open="note">+ Neu</button></div>
+        <div id="noteList" class="list compact"></div>
+        <div class="section-head mt"><h2>Einkauf</h2><button data-open="shopping">+ Neu</button></div>
+        <div id="shoppingList" class="list compact"></div>
+      </section>
+    </section>
+  </div>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="home"><span>⌂</span><small>Home</small></button>
+    <button class="tab" data-tab="budget"><span>€</span><small>Budget</small></button>
+    <button class="tab" data-tab="calendar"><span>◷</span><small>Kalender</small></button>
+    <button class="tab" data-tab="tasks"><span>☑</span><small>Listen</small></button>
+    <button class="tab" data-tab="notes"><span>⋯</span><small>Mehr</small></button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const stateKey='finverse_single_html_v1';
+  const today=new Date(); let viewY=today.getFullYear(), viewM=today.getMonth(), range='month', chart, currentTab='home', eventFilter='all', designTheme=localStorage.getItem('finverse_theme')||'modern';
+  const defaultState={income:3200,monthlyCosts:[{id:crypto.randomUUID(),name:'Miete',amount:980,category:'Wohnen',dueDay:1,paidMonths:{}},{id:crypto.randomUUID(),name:'Strom',amount:85,category:'Haushalt',dueDay:15,paidMonths:{}}],annualCosts:[{id:crypto.randomUUID(),name:'Kfz-Versicherung',amount:620,category:'Auto',dueMonth:3}],events:[],checklists:[{id:crypto.randomUUID(),title:'Wochenplan',items:[{id:crypto.randomUUID(),text:'Rechnungen prüfen',done:false},{id:crypto.randomUUID(),text:'Einkauf erledigen',done:true}]}],notes:[],shopping:[{id:crypto.randomUUID(),text:'Milch',done:false}],customCosts:[{id:crypto.randomUUID(),name:'Supermarkt',amount:65,done:false},{id:crypto.randomUUID(),name:'Tankstelle',amount:80,done:false},{id:crypto.randomUUID(),name:'Online-Einkauf',amount:49,done:false}],monthlyCategories:['Wohnen','Versicherung','Haushalt','Mobilität'],annualCategories:['Versicherung','Steuer','Auto','Abo']};
+  let state=loadState(); document.body.classList.add('theme-'+designTheme);
+  const $=id=>document.getElementById(id);
+  const money=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(v||0));
+  const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+  function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+  function holidays(y){const e=easter(y); return[{t:'Neujahr',d:`${y}-01-01`},{t:'Heilige Drei Könige',d:`${y}-01-06`},{t:'Karfreitag',d:iso(add(e,-2))},{t:'Ostermontag',d:iso(add(e,1))},{t:'Tag der Arbeit',d:`${y}-05-01`},{t:'Christi Himmelfahrt',d:iso(add(e,39))},{t:'Pfingstmontag',d:iso(add(e,50))},{t:'Fronleichnam',d:iso(add(e,60))},{t:'Mariä Himmelfahrt',d:`${y}-08-15`},{t:'Tag der Deutschen Einheit',d:`${y}-10-03`},{t:'Allerheiligen',d:`${y}-11-01`},{t:'1. Weihnachtstag',d:`${y}-12-25`},{t:'2. Weihnachtstag',d:`${y}-12-26`}]};
+  function loadState(){try{return Object.assign(structuredClone(defaultState),JSON.parse(localStorage.getItem(stateKey)||'{}'))}catch{return structuredClone(defaultState)}}
+  function saveState(){localStorage.setItem(stateKey,JSON.stringify(state))}
+  function applyTheme(t){designTheme=t; localStorage.setItem('finverse_theme',t); document.body.className=document.body.className.replace(/theme-\w+/g,'').trim(); document.body.classList.add('theme-'+t); renderAll();}
+  function openDesignChooser(){const d=$('designHost'); d.innerHTML=`<div class="modal-backdrop" onclick="closeDesignChooser()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Design wählen</h3><p class="muted">Wähle ein App-Design für die gesamte Oberfläche.</p><div class="design-grid"><button class="design-card ${designTheme==='modern'?'active':''}" data-theme="modern"><strong>Modern</strong><span>Klar, hell, sauber</span></button><button class="design-card ${designTheme==='dark'?'active':''}" data-theme="dark"><strong>Dark</strong><span>Dunkel und edel</span></button><button class="design-card ${designTheme==='soft'?'active':''}" data-theme="soft"><strong>Soft Purple</strong><span>Weich und premium</span></button><button class="design-card ${designTheme==='green'?'active':''}" data-theme="green"><strong>Calm Green</strong><span>Ruhig und freundlich</span></button></div><div class="modal-actions"><button onclick="closeDesignChooser()">Schließen</button></div></div>`;}
+  function closeDesignChooser(){ $('designHost').innerHTML='' }
+  function downloadJSON(obj, filename){
+    const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function exportData(){
+    const data={version:1, exportedAt:new Date().toISOString(), state};
+    downloadJSON(data, `finverse-backup-${new Date().toISOString().slice(0,10)}.json`);
+  }
+  function importData(file){
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const data=JSON.parse(r.result);
+        const incoming = data.state || data;
+        state = Object.assign(structuredClone(defaultState), incoming);
+        saveState();
+        renderAll();
+        alert('Import erfolgreich');
+      }catch(e){ alert('Import fehlgeschlagen: ungültige Datei'); }
+    };
+    r.readAsText(file);
+  }
+
+  function monthlyTotal(){return state.monthlyCosts.reduce((s,x)=>s+Number(x.amount||0),0)}
+  function customCostTotal(){return (state.customCosts||[]).filter(x=>x.done).reduce((s,x)=>s+Number(x.amount||0),0)}
+  function annualTotal(){return state.annualCosts.reduce((s,x)=>s+Number(x.amount||0),0)}
+  function available(){return Number(state.income||0)-monthlyTotal()-customCostTotal()}
+  function annualDue(){return state.annualCosts.filter(x=>Number(x.dueMonth)===today.getMonth()+1)}
+  function openCount(){return state.shopping.filter(x=>!x.done).length + state.checklists.reduce((s,l)=>s+l.items.filter(i=>!i.done).length,0)}
+  function setStats(){$('available').textContent=money(available());$('income').textContent=money(state.income);$('monthly').textContent=money(monthlyTotal());$('annual').textContent=money(annualTotal());$('openTasks').textContent=String(openCount());$('shoppingOpen').textContent=String(state.shopping.filter(x=>!x.done).length);$('annualReminder').classList.toggle('hidden',!annualDue().length);$('annualReminder').innerHTML=annualDue().length?`<strong>Diesen Monat fällig:</strong> ${annualDue().map(x=>`${x.name} (${money(x.amount)})`).join(' · ')}`:''}
+  function setRing(){const c=339.292; const pct=Math.max(0,Math.min(1,available()/Math.max(1,state.income))); $('ringProgress').style.strokeDashoffset=String(c - c*pct)}
+  function renderChart(){const labels=range==='year'?state.annualCosts.map(x=>x.name):state.monthlyCosts.map(x=>x.name); const data=range==='year'?state.annualCosts.map(x=>x.amount):state.monthlyCosts.map(x=>x.amount); if(chart) chart.destroy(); chart=new Chart($('chart'),{type:'bar',data:{labels,datasets:[{label:'Betrag',data,backgroundColor:'#1d4ed8',borderRadius:12}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#64748b'}},y:{beginAtZero:true,grid:{color:'#e5edf6'},ticks:{color:'#64748b'}}}}})}
+  function renderMonthly(){$('monthlyList').innerHTML=state.monthlyCosts.length?state.monthlyCosts.map(x=>`<div class="item"><div><strong>${x.name}</strong><div class="muted">${x.category} · ${x.dueDay}. Tag · ${money(x.amount)}</div></div><div class="actions"><input type="checkbox" data-act="paidMonthly" data-id="${x.id}" ${x.paidMonths?.[today.getFullYear()+'-'+pad(today.getMonth()+1)]?'checked':''}><button data-act="editMonthly" data-id="${x.id}">Bearbeiten</button><button data-act="delMonthly" data-id="${x.id}">Löschen</button></div></div>`).join(''):'<div class="item">Keine monatlichen Fixkosten.</div>'}
+  function renderAnnual(){$('annualList').innerHTML=state.annualCosts.length?state.annualCosts.map(x=>`<div class="item"><div><strong>${x.name}</strong><div class="muted">${x.category} · ${months[x.dueMonth-1]} · ${money(x.amount)}</div></div><div class="actions"><button data-act="editAnnual" data-id="${x.id}">Bearbeiten</button><button data-act="delAnnual" data-id="${x.id}">Löschen</button></div></div>`).join(''):'<div class="item">Keine jährlichen Fixkosten.</div>'}
+  function renderCalendar(){$('calendarTitle').textContent=`${months[viewM]} ${viewY}`; const f=new Date(viewY,viewM,1), start=add(f,-((f.getDay()+6)%7)), hol=holidays(viewY); let html=''; for(let i=0;i<42;i++){const d=add(start,i), s=iso(d), same=d.getMonth()===viewM, ev=state.events.filter(e=>e.start<=s&&e.end>=s); html += `<div class="day ${same?'':'out'} ${s===iso(today)?'today':''}"><div class="n">${d.getDate()}</div>${hol.filter(h=>h.d===s).map(h=>`<span class="tag holiday">${h.t}</span>`).join('')}${ev.map(e=>`<span class="tag">${e.title}</span>`).join('')}</div>`} $('calendarGrid').innerHTML=html; const startM=`${viewY}-${pad(viewM+1)}-01`, endM=`${viewY}-${pad(viewM+1)}-${pad(new Date(viewY,viewM+1,0).getDate())}`; const monthEvents=[...hol.filter(h=>h.d>=startM&&h.d<=endM).map(h=>({title:h.t,start:h.d,end:h.d,type:'holiday'})),...state.events.filter(e=>!(e.end<startM||e.start>endM)&&(eventFilter==='all'||e.type===eventFilter))].sort((a,b)=>a.start.localeCompare(b.start)); $('eventList').innerHTML=monthEvents.length?monthEvents.map(x=>`<div class="item"><div><strong>${x.title}</strong><div class="muted">${x.start===x.end?x.start:`${x.start} – ${x.end}`}${x.location?` · ${x.location}`:''}</div></div><div class="actions">${x.type==='holiday'?'':'<button data-act="editEvent" data-id="'+x.id+'">Bearbeiten</button><button data-act="delEvent" data-id="'+x.id+'">Löschen</button>'}</div></div>`).join(''):'<div class="item">Keine Termine im sichtbaren Monat.</div>'}
+  function renderChecklists(){$('checklistList').innerHTML=state.checklists.length?state.checklists.map(l=>`<div class="item"><div><strong>${l.title}</strong><div class="muted">${l.items.length} Punkte</div>${l.items.map(i=>`<div class="row ${i.done?'done':''}"><input type="checkbox" data-act="toggleChecklistItem" data-list="${l.id}" data-item="${i.id}" ${i.done?'checked':''}><span>${i.text}</span></div>`).join('')}</div><div class="actions"><button data-act="editChecklist" data-id="${l.id}">Bearbeiten</button><button data-act="delChecklist" data-id="${l.id}">Löschen</button></div></div>`).join(''):'<div class="item">Keine Checklisten.</div>'}
+  function renderNotes(){$('noteList').innerHTML=state.notes.length?state.notes.map(n=>`<div class="item"><div><strong>${n.title||'Ohne Titel'}</strong><div class="muted">${n.text}</div></div><div class="actions"><button data-act="editNote" data-id="${n.id}">Bearbeiten</button><button data-act="delNote" data-id="${n.id}">Löschen</button></div></div>`).join(''):'<div class="item">Keine Notizen.</div>'}
+  function renderShopping(){$('shoppingList').innerHTML=state.shopping.length?state.shopping.map(s=>`<div class="item ${s.done?'done':''}"><div class="row"><input type="checkbox" data-act="toggleShop" data-id="${s.id}" ${s.done?'checked':''}><span>${s.text}</span></div><div class="actions"><button data-act="editShop" data-id="${s.id}">Bearbeiten</button><button data-act="delShop" data-id="${s.id}">Löschen</button></div></div>`).join(''):'<div class="item">Einkaufsliste leer.</div>'}
+  function renderCustomCosts(){
+    const list=state.customCosts||[];
+    $('customCostList').innerHTML=list.length?list.map(x=>`
+      <div class="item" style="${x.done?'opacity:.65;':''}">
+        <label class="row" style="cursor:pointer;flex:1;gap:12px">
+          <input type="checkbox" data-act="toggleCustomCost" data-id="${x.id}" ${x.done?'checked':''} style="width:22px;min-height:22px;accent-color:#1d4ed8;cursor:pointer">
+          <div>
+            <strong style="${x.done?'text-decoration:line-through':''}">
+              ${x.name}
+            </strong>
+            <div class="muted">${money(x.amount)}</div>
+          </div>
+        </label>
+        <div class="actions">
+          <button data-act="editCustomCost" data-id="${x.id}">✎</button>
+          <button data-act="delCustomCost" data-id="${x.id}">✕</button>
+        </div>
+      </div>`).join(''):'<div class="item">Keine Ausgaben. Füge eine hinzu!</div>';
+    $('customCostTotal').textContent=money(customCostTotal());
+  }
+  function renderAll(){setStats();setRing();renderMonthly();renderAnnual();renderCalendar();renderChecklists();renderNotes();renderShopping();renderChart();renderCustomCosts();setView();saveState()}
+  function setView(){document.querySelectorAll('.hero-card,.quick-grid,.chart-surface,.cards-grid,.panel').forEach(el=>{if(!el)return; const show=currentTab==='home'||(currentTab==='budget'&&(el.classList.contains('hero-card')||el.classList.contains('quick-grid')||el.classList.contains('chart-surface')||el.querySelector('#monthlyList')||el.querySelector('#annualList')||el.querySelector('#customCostList')))||(currentTab==='calendar'&&(el.querySelector('#calendarGrid')||el.querySelector('#eventList')))||(currentTab==='tasks'&&el.querySelector('#checklistList'))||(currentTab==='notes'&&(el.querySelector('#noteList')||el.querySelector('#shoppingList'))); el.style.display=show?'':'none'})}
+  function closeSheet(){$('sheetHost').innerHTML=''}
+  function openSheet(kind){const s=$('sheetHost'); const html={monthly:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Monatliche Fixkosten</h3><div class="modal-grid"><input id="m1" placeholder="Name"><input id="m2" type="number" step="0.01" placeholder="Betrag"><input id="m3" type="number" min="1" max="31" placeholder="Fälligkeitstag"><input id="m4" placeholder="Kategorie"><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,annual:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Jährliche Fixkosten</h3><div class="modal-grid"><input id="a1" placeholder="Name"><input id="a2" type="number" step="0.01" placeholder="Betrag"><input id="a3" type="number" min="1" max="12" placeholder="Monat"><input id="a4" placeholder="Kategorie"><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,event:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Terminplaner</h3><div class="modal-grid"><input id="e1" placeholder="Titel (z.B. Arzttermin)"><select id="e2"><option value="appointment">Arzttermin</option><option value="vacation">Urlaub</option><option value="sick">Krankheit</option><option value="other">Sonstiges</option></select><input id="e3" type="date"><input id="e4" type="date"><input id="e6" placeholder="Uhrzeit / Ort"><textarea id="e5" placeholder="Notiz"></textarea><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,checklist:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Checkliste</h3><div class="modal-grid"><input id="c1" placeholder="Titel"><textarea id="c2" placeholder="Ein Punkt pro Zeile"></textarea><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,note:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Notiz</h3><div class="modal-grid"><input id="n1" placeholder="Titel"><textarea id="n2" placeholder="Notiz"></textarea><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,shopping:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Einkauf</h3><div class="modal-grid"><input id="s1" placeholder="Artikel"><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`,customcost:`<div class="modal-backdrop" onclick="closeSheet()"></div><div class="sheet-card"><div class="sheet-handle"></div><h3>Ausgabe hinzufügen</h3><p style="color:#5f6b7d;margin-bottom:8px">Beim Abhaken wird der Betrag sofort vom Budget abgezogen.</p><div class="modal-grid"><input id="cc1" placeholder="Bezeichnung (z.B. Supermarkt)"><input id="cc2" type="number" step="0.01" placeholder="Betrag in €"><div class="modal-actions"><button onclick="closeSheet()">Abbrechen</button><button id="save">Speichern</button></div></div></div>`}[kind]; s.innerHTML=html; $('save').onclick=()=>{if(kind==='monthly')state.monthlyCosts.push({id:crypto.randomUUID(),name:m1.value,amount:Number(m2.value||0),category:m4.value||'Ohne Kategorie',dueDay:Number(m3.value||1),paidMonths:{}}); if(kind==='annual')state.annualCosts.push({id:crypto.randomUUID(),name:a1.value,amount:Number(a2.value||0),category:a4.value||'Ohne Kategorie',dueMonth:Number(a3.value||1)}); if(kind==='event')state.events.push({id:crypto.randomUUID(),title:e1.value,type:e2.value,start:e3.value,end:e4.value,location:e6.value,notes:e5.value}); if(kind==='checklist')state.checklists.push({id:crypto.randomUUID(),title:c1.value||'Checkliste',items:c2.value.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({id:crypto.randomUUID(),text:t,done:false}))}); if(kind==='note')state.notes.push({id:crypto.randomUUID(),title:n1.value,text:n2.value,date:new Date().toISOString()}); if(kind==='shopping')state.shopping.push({id:crypto.randomUUID(),text:s1.value,done:false}); if(kind==='customcost')state.customCosts.push({id:crypto.randomUUID(),name:cc1.value||'Ausgabe',amount:Number(cc2.value||0),done:false}); closeSheet();renderAll()}}
+  function wire(){document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-act],[data-range],[data-tab],[data-filter]'); if(!t)return; if(t.dataset.filter){eventFilter=t.dataset.filter; document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===t)); renderAll(); return;}  if(t.dataset.tab){currentTab=t.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===t)); renderAll(); return} if(t.dataset.open)openSheet(t.dataset.open); if(t.dataset.range){range=t.dataset.range; document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===t)); renderChart()} const a=t.dataset.act; if(a==='delMonthly'){state.monthlyCosts=state.monthlyCosts.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='paidMonthly'){const x=state.monthlyCosts.find(x=>x.id===t.dataset.id); if(x){x.paidMonths=x.paidMonths||{};x.paidMonths[`${today.getFullYear()}-${pad(today.getMonth()+1)}`]=t.checked;renderAll()}} if(a==='editMonthly'){const x=state.monthlyCosts.find(x=>x.id===t.dataset.id); if(x){x.name=prompt('Name',x.name)||x.name; x.amount=Number(prompt('Betrag',x.amount)??x.amount); x.dueDay=Number(prompt('Tag',x.dueDay)??x.dueDay); x.category=prompt('Kategorie',x.category)||x.category; renderAll()}} if(a==='delAnnual'){state.annualCosts=state.annualCosts.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='editAnnual'){const x=state.annualCosts.find(x=>x.id===t.dataset.id); if(x){x.name=prompt('Name',x.name)||x.name; x.amount=Number(prompt('Betrag',x.amount)??x.amount); x.dueMonth=Number(prompt('Monat',x.dueMonth)??x.dueMonth); x.category=prompt('Kategorie',x.category)||x.category; renderAll()}} if(a==='delEvent'){state.events=state.events.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='editEvent'){const x=state.events.find(x=>x.id===t.dataset.id); if(x){x.title=prompt('Titel',x.title)||x.title; x.type=prompt('Typ',x.type)||x.type; x.start=prompt('Start',x.start)||x.start; x.end=prompt('Ende',x.end)||x.end; x.notes=prompt('Notiz',x.notes||'')||''; renderAll()}} if(a==='delChecklist'){state.checklists=state.checklists.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='editChecklist'){const x=state.checklists.find(x=>x.id===t.dataset.id); if(x){x.title=prompt('Titel',x.title)||x.title; renderAll()}} if(a==='toggleChecklistItem'){const l=state.checklists.find(x=>x.id===t.dataset.list); const it=l?.items.find(i=>i.id===t.dataset.item); if(it){it.done=t.checked;renderAll()}} if(a==='delNote'){state.notes=state.notes.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='editNote'){const x=state.notes.find(x=>x.id===t.dataset.id); if(x){x.title=prompt('Titel',x.title)||x.title; x.text=prompt('Text',x.text)||x.text; renderAll()}} if(a==='delShop'){state.shopping=state.shopping.filter(x=>x.id!==t.dataset.id);renderAll()} if(a==='toggleShop'){const x=state.shopping.find(x=>x.id===t.dataset.id);if(x){x.done=t.checked;renderAll()}}
+    if(a==='toggleCustomCost'){const x=(state.customCosts||[]).find(x=>x.id===t.dataset.id);if(x){x.done=t.checked;renderAll()}}
+    if(a==='delCustomCost'){state.customCosts=state.customCosts.filter(x=>x.id!==t.dataset.id);renderAll()}
+    if(a==='editCustomCost'){const x=(state.customCosts||[]).find(x=>x.id===t.dataset.id);if(x){x.name=prompt('Bezeichnung',x.name)||x.name;x.amount=Number(prompt('Betrag',x.amount)??x.amount);renderAll()}} if(a==='editShop'){const x=state.shopping.find(x=>x.id===t.dataset.id); if(x){x.text=prompt('Artikel',x.text)||x.text; renderAll()}}});
+    $('prevMonth').onclick=()=>{viewM--; if(viewM<0){viewM=11;viewY--} renderAll()}; document.getElementById('income')?.addEventListener('click',()=>{const v=prompt('Monatliche Einnahmen (€)',state.income);if(v!==null&&!isNaN(+v)){state.income=+v;renderAll()}});
+    $('nextMonth').onclick=()=>{viewM++; if(viewM>11){viewM=0;viewY++} renderAll()};
+    $('incomeBtn')?.addEventListener('click',()=>{const v=prompt('Monatliche Einnahmen (€)',state.income);if(v!==null&&!isNaN(Number(v))){state.income=Number(v);renderAll()}});
+    $('resetBtn').onclick=()=>{if(confirm('Alle lokalen Daten löschen?')){localStorage.removeItem(stateKey); state=structuredClone(defaultState); currentTab='home'; document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='home')); renderAll()}}; $('exportBtn').onclick=exportData; $('importBtn').onclick=()=>$('importFile').click(); $('importFile').onchange=e=>{const f=e.target.files[0]; if(f) importData(f)}; $('designBtn').onclick=openDesignChooser; document.addEventListener('click',e=>{const c=e.target.closest('[data-theme]'); if(c){applyTheme(c.dataset.theme); closeDesignChooser();}});
+  }
+  wire(); renderAll();
+  </script>
+</body>
+</html>
